@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+qrcode[pil]
+pydantic[email]
+python-dotenv
+aiosqlite
+anyio
+Pillow

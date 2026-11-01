@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+event.db
+event.db-shm
+event.db-wal
+uploads/
+accepted.csv
+*.jpg
+*.png

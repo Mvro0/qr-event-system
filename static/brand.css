@@ -1,0 +1,30 @@
+/* Fun Day / New palette */
+:root{
+  color-scheme: light;
+  --bg: #FFFCF5;
+  --surface: #FFFFFF;
+  --mint: #D8F5EF;
+  --teal: #087E78;
+  --gold: #D9B66F;
+  --coral: #FF4964;
+  --cream: #FFF0C9;
+  --slate: #648BA5;
+  --on-gold: #064E4A;
+  --teal-deep: #066661;
+  --orange: #F2A93B;
+  --ink: #1f2f2e;
+  --line: color-mix(in srgb, var(--teal) 14%, #FFFFFF);
+  --brand: var(--gold);
+  --brand-2: #c9a55d;
+  --accent: var(--teal);
+  --hero-from: var(--teal);
+  --hero-to: #0aa09a;
+  --muted: var(--slate);
+  --ok: var(--teal);
+  --bad: var(--coral);
+  --radius: 16px;
+  --radius-lg: 28px;
+  --font: Cairo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --shadow: 0 24px 60px -36px rgba(8, 126, 120, .28);
+  --shadow-soft: 0 18px 44px -32px rgba(31, 47, 46, .16);
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>التسجيل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/brand.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/icons.js"></script>
+  <script src="/static/register.js" defer></script>
+</head>
+<body>
+  <header class="hero" id="hero">
+    <img class="logo" id="logo" alt="شعار الفعالية" hidden>
+    <span class="badge" id="spots" hidden></span>
+    <h1 id="event">التسجيل</h1>
+    <p>سجّل بياناتك وارفع صورة التحويل، وهيوصل الـ QR لكل شخص على الإيميل بعد المراجعة.</p>
+    <div class="banner" id="heroBanner" hidden>
+      <img id="heroImg" alt="صورة الفعالية">
+    </div>
+  </header>
+  <main class="wrap lift">
+    <div class="card" id="box">
+      <form id="form" novalidate>
+        <section class="step">
+          <h2>بياناتك الأساسية</h2>
+          <div class="grid two">
+            <div>
+              <label for="name">الاسم بالكامل</label>
+              <input id="name" name="name" autocomplete="name" placeholder="اكتب اسمك الثلاثي أو رباعي" required>
+            </div>
+            <div>
+              <label for="phone">رقم الموبايل اللي حوّلت منه</label>
+              <input id="phone" name="phone" inputmode="tel" dir="ltr" placeholder="01012345678" autocomplete="tel" required>
+            </div>
+            <div class="full">
+              <label for="email">الإيميل</label>
+              <input id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+          </div>
+        </section>
+        <section class="step">
+          <h2>هتيجي مع حد؟ (اختياري)</h2>
+          <p>ممكن تضيف مرافقين لحد <span id="mf">3</span>. كل واحد هيدخل الإيميل بتاعه وهيوصل له تذكرة QR خاصة بيه.</p>
+          <div id="friends"></div>
+          <button type="button" class="btn ghost block" id="add">+ إضافة شخص</button>
+        </section>
+        <section class="step">
+          <h2>طريقة التحويل</h2>
+          <div class="pay" id="pay" hidden>
+            <p id="paynote" hidden></p>
+            <div class="pay-grid" id="paymethods"></div>
+          </div>
+          <label for="payment">صورة إيصال التحويل</label>
+          <label class="drop">
+            <input id="payment" name="payment" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <img alt="معاينة صورة التحويل">
+            <span>اضغط لاختيار صورة أو اسحبها هنا</span>
+            <small>JPG / PNG / WebP — حد أقصى ٦ ميجا</small>
+          </label>
+          <div class="sum" id="sum"></div>
+        </section>
+        <input id="website" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button id="btn" class="btn block" type="submit">إرسال الطلب</button>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

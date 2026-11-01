@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>فحص التذاكر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/brand.css">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/icons.js"></script>
+  <script src="/static/html5-qrcode.min.js" defer></script>
+  <script src="/static/scan.js" defer></script>
+</head>
+<body>
+  <header class="hero sm">
+    <span class="badge" id="stats">…</span>
+    <h1>فحص التذاكر</h1>
+    <p id="who"></p>
+  </header>
+  <main class="wrap lift">
+    <div class="card scan">
+      <div id="locked" class="center" hidden>
+        <h2>الدخول مقفول</h2>
+        <p>افتح رابط الدخول الخاص بيك اللي المنظّم بعتهولك، وبعدها الصفحة دي هتشتغل.</p>
+      </div>
+      <div id="app" hidden>
+        <div id="reader"></div>
+        <div class="stack">
+          <button class="btn block" id="start"><span class="btn-ico"></span><span>تشغيل الكاميرا</span></button>
+          <label class="btn ghost block"><span class="btn-ico"></span><span>تصوير QR</span><input id="photo" type="file" accept="image/*" capture="environment" hidden></label>
+        </div>
+        <div class="status" id="ks"></div>
+        <h3 class="step-t">بحث يدوي</h3>
+        <input id="q" type="search" placeholder="اسم أو رقم تذكرة أو إيميل أو موبايل" autocomplete="off">
+        <ul class="list" id="found"></ul>
+      </div>
+    </div>
+  </main>
+  <div class="res" id="res" hidden><div><b id="rt"></b><small id="rs"></small></div></div>
+</body>
+</html>
