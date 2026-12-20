@@ -1,0 +1,55 @@
+# QR Event System - server configuration example (Phase 2).
+# Copy to config/server.properties (gitignored) and adjust values.
+# Use forward slashes in paths. This file contains no real secrets.
+
+# Network bind address and TLS/TCP port.
+server.bind.host=0.0.0.0
+server.tcp.port=9000
+
+# Bounded worker pool and connection limits.
+server.workerThreads=8
+server.queueCapacity=64
+server.backlog=64
+server.handshakeTimeoutSeconds=10
+server.readTimeoutSeconds=30
+server.shutdownGraceSeconds=5
+
+# Separate Java SQLite database. Never use the legacy Python ./event.db.
+# Normal startup requires an existing database; create it once with --init-db.
+database.path=data/event.db
+
+# Runtime directories (gitignored).
+runtime.uploads.dir=data/uploads
+runtime.logs.dir=data/logs
+runtime.backups.dir=data/backups
+
+# Console logging level: SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST
+logging.level=INFO
+
+# TLS server settings (TLSv1.3/TLSv1.2 only; no plaintext fallback).
+# Generate a local development PKCS12 keystore with JDK keytool (see docs/security.md).
+tls.keystore.path=certs/server-keystore.p12
+# Leave empty or set only in your local gitignored config. Never commit passwords.
+tls.keystore.password=
+tls.key.alias=qrevent-server
+tls.protocols=TLSv1.3,TLSv1.2
+
+# Public event configuration (returned by GET_PUBLIC_CONFIG).
+# Values stored in the database settings table override the payment fields.
+event.name=Event
+event.maxSeats=3000
+event.ticketPrice=0
+event.maxCompanions=4
+event.paymentNote=
+event.vodafoneCash=
+event.instapay=
+
+# Per-IP sliding-window limit for public REGISTER attempts.
+# Localhost is exempt by default for development; disable it for production.
+security.rateLimit.maxAttempts=10
+security.rateLimit.windowSeconds=3600
+security.rateLimit.exemptLocalhost=true
+security.rateLimit.maxTrackedIps=10000
+
+# Maximum concurrent payment-proof image conversions.
+image.maxConcurrent=1
