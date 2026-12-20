@@ -9,3 +9,40 @@ uploads/
 accepted.csv
 *.jpg
 *.png
+
+# Maven build output
+target/
+
+# Java runtime data (database, uploads, logs, backups)
+data/
+/migration/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Runtime logs and backups
+logs/
+backups/
+*.log
+*.log.*
+
+# Local configuration containing local settings/passwords
+config/*.properties
+config/*.local.properties
+
+# Private TLS keystores, truststores, and keys
+certs/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+*.key
+*.pem
+
+# Synthetic, test-only PKCS12 fixtures (password "changeit"; not for deployment)
+!qr-event-server/src/test/resources/tls/
+!qr-event-server/src/test/resources/tls/*.p12

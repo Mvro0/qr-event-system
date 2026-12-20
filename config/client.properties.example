@@ -1,0 +1,16 @@
+# QR Event System - client configuration example.
+# Copy to config/client.properties (gitignored) and adjust values.
+# Use forward slashes in paths. This file contains no real secrets.
+
+# Server hostname/IP. Must match a Subject Alternative Name (SAN) in the server certificate.
+server.host=localhost
+server.port=9000
+
+# TLS truststore containing the trusted server certificate (implemented in a later phase).
+tls.truststore.path=certs/client-truststore.p12
+# Leave empty or set only in your local gitignored config.
+tls.truststore.password=
+tls.protocols=TLSv1.3,TLSv1.2
+
+# UI language: en or ar (business screens are implemented in later phases).
+language=en
