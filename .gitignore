@@ -1,0 +1,9 @@
+target/
+data/
+certs/
+config/server.properties
+config/*.properties
+!config/*.properties.example
+*.db
+*.db-wal
+*.db-shm
