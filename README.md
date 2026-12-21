@@ -33,7 +33,12 @@ mvn clean verify
 This runs all unit and TLS integration tests and builds the executable jar at
 `target/qr-event-system-2.0.0.jar`.
 
-## Quick start (Linux)
+## Quick start
+
+The code is plain Java and runs the same on Linux, Windows, and macOS. The
+commands below are the only OS-specific part.
+
+### Linux / macOS (bash)
 
 ```bash
 # 1. Create a configuration
@@ -60,8 +65,44 @@ java -jar target/qr-event-system-2.0.0.jar --hash-password
 java -jar target/qr-event-system-2.0.0.jar --config config/server.properties
 ```
 
+### Windows (PowerShell)
+
+```powershell
+# 1. Create a configuration
+Copy-Item config\server.properties.example config\server.properties
+
+# 2. Create local TLS material (password: changeit in this example)
+New-Item -ItemType Directory -Force certs | Out-Null
+keytool -genkeypair -alias qrevent-server -keyalg RSA -keysize 2048 -validity 365 `
+  -storetype PKCS12 -keystore certs\server-keystore.p12 `
+  -storepass changeit -keypass changeit `
+  -dname "CN=localhost, O=QR Event System (Dev)" `
+  -ext "SAN=dns:localhost,ip:127.0.0.1"
+
+# 3. Set tls.keystore.password=changeit in config\server.properties,
+#    then create the database
+java -jar target\qr-event-system-2.0.0.jar --init-db --config config\server.properties
+
+# 4. Create an admin password hash and put it in the config
+java -jar target\qr-event-system-2.0.0.jar --hash-password
+# admin.username=admin
+# admin.passwordHash=pbkdf2-sha256$...
+
+# 5. Run
+java -jar target\qr-event-system-2.0.0.jar --config config\server.properties
+```
+
+ملاحظات المنصات:
+
+- Forward slashes work in paths on Windows too, so `data/event.db` is valid
+  everywhere; inside `.properties` files a literal backslash must be doubled.
+- `keytool` ships with the JDK on every OS.
+- No native libraries or shell scripts are required; the build and run commands
+  are identical apart from the path separators.
+- When piping the admin password on Windows: `"admin12345" | java -jar ... --hash-password`.
+
 The server prints `QR Event System listening on 0.0.0.0:9000 (TLS)` and blocks
-until `Ctrl+C`.
+until `Ctrl+C` (or `Ctrl+C` / `Stop-Process` on Windows).
 
 ### CLI options
 

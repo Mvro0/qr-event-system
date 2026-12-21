@@ -76,9 +76,19 @@
 
 ## التشغيل
 
+Linux / macOS:
+
 ```bash
 mvn clean verify
 java -jar target/qr-event-system-2.0.0.jar --config config/server.properties
 ```
 
-تفاصيل الإعدادات والأوامر في `README.md`.
+Windows PowerShell:
+
+```powershell
+mvn clean verify
+java -jar target\qr-event-system-2.0.0.jar --config config\server.properties
+```
+
+الكود نفسه لا يعتمد على نظام التشغيل؛ الفرق فقط في فواصل المسارات وأوامر
+الطرفية. تفاصيل الإعدادات والأوامر في `README.md`.

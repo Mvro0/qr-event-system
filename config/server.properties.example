@@ -1,6 +1,7 @@
 # QR Event System - server configuration example.
 # Copy to config/server.properties (gitignored) and adjust values.
-# Paths use forward slashes on Linux.
+# Paths may use forward slashes on every OS; Windows accepts them too
+# (or use doubled backslashes, e.g. data\\event.db, in .properties files).
 
 server.bind.host=0.0.0.0
 server.tcp.port=9000
